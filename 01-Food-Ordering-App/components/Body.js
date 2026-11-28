@@ -1,21 +1,27 @@
 import React, { useEffect, useState } from "react";
 import RestaurantCard from "./RestaurantCard";
+import { withOfferLabel} from "./RestaurantCard";
 import { Link } from "react-router-dom";
 
 import useRestaurantList from "../utils/useRestaurantList";
 
 const Body = () => {
   const allRestaurants = useRestaurantList()
+  console.log(allRestaurants)
+
+
+  
   
   const [listOfRestro, setListOfRestro] = useState([]);
 
   useEffect(() => {
     setListOfRestro(allRestaurants)
   }, [allRestaurants])
+
   
   const [searchText,setsearchText] = useState("")
 
-
+const ResturantCardOffer = withOfferLabel(RestaurantCard)
  
 
   const handleSearch = () => {
@@ -54,15 +60,20 @@ const Body = () => {
         <button onClick={handleClear}>clear</button>
       </div>
       <div className="res-card-container">
-        {
-          listOfRestro.map((data) => (
+        {listOfRestro.map((data) => (
           <Link to={`${"restaurant/"}${data.info.id}`} key={data.info.id}>
-            <RestaurantCard resList={data} />
+            {data?.info?.aggregatedDiscountInfoV3?.header ? (
+              <ResturantCardOffer resList={data} />
+            ) : (
+              <RestaurantCard resList={data} />
+            )}
           </Link>
         ))}
       </div>
     </div>
   );
 };
+
+
 
 export default Body;

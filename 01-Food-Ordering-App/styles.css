@@ -59,6 +59,7 @@ a{
     cursor: pointer;
 }
 .res-card{
+    
     width: 280px;
 height: 290px;
 
@@ -211,4 +212,19 @@ border-radius: 10px;
 
 hr{
     color: #E2E8F0;
+}
+
+.card-wrapper{
+    position: relative;
+}
+.offers{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+   
+    background-color: black;
+    color: white;
+    z-index: 1;
+    border-radius: 2px;
+    padding: 2px;
 }
