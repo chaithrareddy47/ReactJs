@@ -1,11 +1,19 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import useRestaurantMenu from "../utils/useRestaurantMenu";
+import { useDispatch } from "react-redux";
+import { addItem } from "../utils/cartSlice";
 
 const RestaurantMenu = () => {
   const { resId } = useParams();
   console.log(resId);
   const info = useRestaurantMenu(resId)
+
+  const dispatch = useDispatch()
+  const handleAddBtn = () => {
+    //diapcth an action
+    dispatch(addItem())
+  }
   
 return (
   <div className="res">
@@ -14,15 +22,20 @@ return (
         data?.card?.info || {};
       return (
         <div key={id} className="res-menu">
-          <img
-            src={`https://media-assets.swiggy.com/swiggy/image/upload/${imageId}`}
-            alt={name}
-            className="resmenu-img"
-          />
+          <div className="res-items-menu">
+            <img
+              src={`https://media-assets.swiggy.com/swiggy/image/upload/${imageId}`}
+              alt={name}
+              className="resmenu-img"
+            />
+            <div>
+              <p>{name}</p>
+              <p>{price / 100}</p>
+              <p>{category}</p>
+            </div>
+          </div>
           <div>
-            <p>{name}</p>
-            <p>{price / 100}</p>
-            <p>{category}</p>
+            <button onClick={handleAddBtn}>Add</button>
           </div>
         </div>
       );

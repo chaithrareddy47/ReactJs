@@ -8,16 +8,21 @@ import Error from './components/Error'
 import RestaurantMenu from './components/RestaurantMenu'
 import { lazy, Suspense } from 'react'
 
+import { Provider } from 'react-redux'
+import appStore from './utils/appStore'
+
 
 const About = lazy(() => import("./components/About"))
 
 const App = () => {
   return (
-    <div>
-    <Header/>
-      <Outlet/>
-    </div>
-  )
+    <Provider store={appStore}>
+      <div>
+        <Header />
+        <Outlet />
+      </div>
+    </Provider>
+  );
 }
 const appRouter = createBrowserRouter([
   {
@@ -46,6 +51,7 @@ const appRouter = createBrowserRouter([
         path: "/restaurant/:resId",
         element: <RestaurantMenu />,
       },
+      
     ],
     errorElement: <Error />,
   },

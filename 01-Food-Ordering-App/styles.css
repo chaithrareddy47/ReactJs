@@ -140,9 +140,16 @@ border-radius: 10px;
 .res-menu{
     display: flex;
     align-items: center;
-    justify-content: start;
+    justify-content: space-between;
     margin: 20px;
-    border: 1px solid black;
+   
+    padding: 10px;
+}
+
+.res-items-menu{
+    display: flex;
+    align-items: center;
+    
 }
 
 .about-page{

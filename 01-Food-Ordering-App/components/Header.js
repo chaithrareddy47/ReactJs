@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import { useSelector } from "react-redux";
+
 
 
 const Header = () => {
@@ -9,7 +11,10 @@ const Header = () => {
   const handleChange = () => {
   setIsToggle((prev) => !prev)
 }
- const onlineStatus = useOnlineStatus()
+  const onlineStatus = useOnlineStatus()
+  
+const cartItems = useSelector((store) => store.cart.items)
+
   return (
     <div className="header-container">
       <div>
@@ -21,6 +26,7 @@ const Header = () => {
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact us</Link>
+          <li>cart - ({cartItems.length})</li>
          
           {
             isToggle ? <button onClick={handleChange}>Login</button> : <button onClick={handleChange}>Logout</button>
