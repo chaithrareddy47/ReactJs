@@ -6,13 +6,16 @@ import { addItem } from "../utils/cartSlice";
 
 const RestaurantMenu = () => {
   const { resId } = useParams();
-  console.log(resId);
+  // console.log(resId);
   const info = useRestaurantMenu(resId)
 
-  const dispatch = useDispatch()
-  const handleAddBtn = () => {
+  const dispatch = useDispatch();
+
+  const handleAddBtn = (data) => {
+    console.log(data);
+    
     //diapcth an action
-    dispatch(addItem())
+    dispatch(addItem(data))
   }
   
 return (
@@ -35,7 +38,7 @@ return (
             </div>
           </div>
           <div>
-            <button onClick={handleAddBtn}>Add</button>
+            <button onClick={() => handleAddBtn(data.card.info)}>Add</button>
           </div>
         </div>
       );

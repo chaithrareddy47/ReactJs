@@ -26,7 +26,9 @@ const cartItems = useSelector((store) => store.cart.items)
           <Link to="/">Home</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact us</Link>
-          <li>cart - ({cartItems.length})</li>
+          <Link to="/cart">
+            <li>cart - ({cartItems.length})</li>
+          </Link>
          
           {
             isToggle ? <button onClick={handleChange}>Login</button> : <button onClick={handleChange}>Logout</button>

@@ -19,7 +19,7 @@ const useRestaurantMenu = (resId) => {
         const menuCard = menuData?.find((data) => data?.card?.card);
         // console.log(menuCard);
         const items = menuCard?.card?.card?.itemCards;
-        console.log(items);
+        // console.log(items);
         setInfo(items);
       };
 

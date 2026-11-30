@@ -6,7 +6,11 @@ const cartSlice = createSlice({
     items:[]
   },
   reducers: {
-    addItem: (state,action) => {
+    addItem: (state, action) => {
+      console.log(action)
+      console.log(state)
+      
+      
       state.items.push(action.payload)
     },
    
