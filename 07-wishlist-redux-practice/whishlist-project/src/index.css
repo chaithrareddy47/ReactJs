@@ -1,0 +1,28 @@
+.product-page{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-desc{
+    width: 200px;
+    height: 290px;
+    border: 1px solid black;
+}
+
+button{
+    border: none;
+}
+ul{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+ul li{
+    list-style: none;
+    border: 1px solid black;
+    padding: 5px;
+}
